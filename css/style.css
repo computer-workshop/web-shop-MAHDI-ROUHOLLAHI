@@ -217,3 +217,64 @@ color: white;
 .site-title h1 {
     margin: 0;
 }
+
+.categories {
+    padding: 50px 50px;
+    text-align: center;
+    background: linear-gradient(135deg,#4F83B5 , #315580 , #14213D);
+    border-radius: 20px;
+    margin: 150px 20px;
+}
+
+.categories h2 {
+    color: #FFFFFF;
+    margin-bottom: 30px;
+}
+
+.categories-container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 80px;
+    row-gap: 20px;
+    width: 100%;
+    max-width: 1000px;
+    box-sizing: border-box;
+    margin: auto;
+}
+
+.category-card {
+    background-color: rgb(103, 166, 255);
+    padding: 15px 75px;
+    border-radius: 15px;
+    text-decoration: none;
+    color: #14213D;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+    box-sizing: border-box;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.category-card {
+    transition: all 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background-color: #0059c5;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+.category-icon {
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.category-card h3 {
+    margin: 0;
+}
