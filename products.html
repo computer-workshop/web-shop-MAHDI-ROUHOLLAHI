@@ -5,6 +5,9 @@
 
 <head>
 
+    <link rel="icon" type="image/png"
+  href="images/file_00000000b40c820ab2ddbd183029893d.png">
+
 <link rel="stylesheet" href="css/style.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,78 +18,159 @@
 
 <body>
 
-
 <header>
- <h1>محصولات فروشگاه تخصصی والیبال پرواز </h1>
-    <nav>
-    <a href="index.html">صفحه اصلی</a>
-    <a href="products.html">محصولات</a>
-    <a href="cart.html">سبد خرید</a>
-    </nav>
+    
+<a href="cart.html" class="header-cart" aria-label="سبد خرید">
+<span class="cart-icon">🛒</span>
+<span class="cart-count">0</span>
+</a>
+
+<div class="site-title">
+<img src="images/file_00000000b40c820ab2ddbd183029893d.png"
+ alt="لوگوی فروشگاه پرواز">
+
+<h1>فروشگاه تخصصی والیبال پرواز</h1>
+
+</div>
+
+<nav>
+<a href="index.html">صفحه اصلی</a>
+<a href="products.html">محصولات</a>
+<a href="cart.html">سبد خرید</a>
+</nav>
+
 </header>
 
 <main>
-<h2>محصولات ما</h2>
+<h2>محصولات فروشگاه تخصصی والیبال پرواز 🏐</h2>
+
+
+    <div class="search-box">
+        <input type="search"
+               placeholder="نام محصول موردنظر را جستجو کنید..."
+               aria-label="جستجوی محصولات">
+        <button type="button">جستجو</button>
+    </div>
+
+    
+    <div class="category-filters">
+        <a href="products.html" class="category-btn">همه</a>
+        <a href="products.html?category=shoes" class="category-btn">کفش ورزشی</a>
+        <a href="products.html?category=clothes" class="category-btn">لباس ورزشی</a>
+        <a href="products.html?category=balls" class="category-btn">توپ والیبال</a>
+        <a href="products.html?category=other" class="category-btn">سایر</a>
+    </div>
+
 
     <div class="products-container">
 
         <div class="product-card">
+            <a href="product.html" class="product-link">
         <img src="images/توپ والیبال.jpg" alt="توپ والیبال">
         <h2>توپ والیبال MIKASA V200W</h2>
+        </a>
         <p>قیمت: 15,000,000 تومان</p>
-        <a href="product.html" class="product-button"> مشاهده جزئیات </a>
-        </div>
+        <button type="button" class="add-to-cart">افزودن به سبد خرید</button>    
+    </div>
 
         <div class="product-card">
+            <span class="discount-badge">30٪ تخفیف</span>
+            <a href="product.html" class="product-link">
         <img src="images/کفش والیبال.jpg" alt="کفش والیبال">
         <h2>کفش والیبال ADIDAS</h2>
-        <p>قیمت: 10,000,000 تومان</p>
-        <a href="product.html" class="product-button"> مشاهده جزئیات </a>
-        </div>
+        </a>
+       <div class="offer-price">
+<del> تومان 10,000,000</del>
+<strong>7,000,000 تومان</strong>
+</div>
+        <button type="button" class="add-to-cart">افزودن به سبد خرید</button>    
+    </div>
 
         <div class="product-card">
+            <a href="product.html" class="product-link">
         <img src="images/لباس والیبال.jpg" alt="لباس والیبال">
         <h2>لباس والیبال</h2>
-        <p>قیمت: 2,000,000 تومان</p>
-        <a href="product.html" class="product-button"> مشاهده جزئیات </a> 
-        </div>
+        </a>
+        <p>قیمت: 2,000,000 تومان</p> 
+        <button type="button" class="add-to-cart">افزودن به سبد خرید</button>    
+    </div>
 
                 <div class="product-card">
+                    <span class="discount-badge">20٪ تخفیف</span>
+                    <a href="product.html" class="product-link">
         <img src="images/توپ والیبال2.jpg" alt="توپ والیبال">
         <h2>توپ والیبال MOLTEN</h2>
-        <p>قیمت: 5,000,000 تومان</p>
-        <a href="product.html" class="product-button"> مشاهده جزئیات </a>
-        </div>
+        </a>
+        <div class="offer-price">
+<del>5,000,000 تومان</del>
+<strong>4,000,000 تومان</strong>
+</div>
+        <button type="button" class="add-to-cart">افزودن به سبد خرید</button>            
+    </div>
 
                         <div class="product-card">
+                            <a href="product.html" class="product-link">
         <img src="images/کفش والیبال2 (1).jpg" alt="کفش والیبال">
         <h2>کفش والیبال NIKE</h2>
+        </a>
         <p>قیمت: 10,000,000 تومان</p>
-        <a href="product.html" class="product-button"> مشاهده جزئیات </a>
-        </div>
+        <button type="button" class="add-to-cart">افزودن به سبد خرید</button>                    
+    </div>
 
                         <div class="product-card">
+                            <span class="discount-badge">10٪ تخفیف</span>
+                            <a href="product.html" class="product-link">
         <img src="images/لباس والیبال2.jpg" alt="لباس والیبال">
         <h2>لباس والیبال 2</h2>
-        <p>قیمت: 2,000,000 تومان</p>
-        <a href="product.html" class="product-button"> مشاهده جزئیات </a>
-        </div>
+        </a>
+<div class="offer-price">
+<del>2,000,000 تومان</del>
+<strong>1,800,000 تومان</strong>
+</div>
+        <button type="button" class="add-to-cart">افزودن به سبد خرید</button>                    
+    </div>
 
                         <div class="product-card">
+                            <a href="product.html" class="product-link">
         <img src="images/زانوبند والیبال.jpg" alt="زانوبند والیبال">
         <h2>زانوبند والیبال</h2>
+        </a>
         <p>قیمت: 1,000,000 تومان</p>
-        <a href="product.html" class="product-button"> مشاهده جزئیات </a>
-        </div>
+        <button type="button" class="add-to-cart">افزودن به سبد خرید</button>                    
+    </div>
 
                         <div class="product-card">
+                            <a href="product.html" class="product-link">
         <img src="images/چسب تیپ.jpg" alt="چسب تیپ">
         <h2>چسب تیپ</h2>
+        </a>
         <p>قیمت: 500,000 تومان</p>
-        <a href="product.html" class="product-button"> مشاهده جزئیات </a>
-        </div>
+        <button type="button" class="add-to-cart">افزودن به سبد خرید</button>                    
+    </div>
 
     </div>
 </main>
+
+<footer class="site-footer">
+
+<h3>فروشگاه تخصصی والیبال پرواز</h3>
+
+<p>تمامی حقوق این وب‌سایت محفوظ است. © 2026</p>
+
+<div class="footer-info">
+<p>نام سازنده: مهدی روح اللهی</p>
+<p>شماره دانشجویی: 405521369</p>
+
+<p>
+لینک گیت‌ هاب:
+<a href="https://github.com/MAHDI-ROUHOLLAHI"
+   target="_blank"
+   rel="noopener noreferrer">
+GitHub
+</a>
+</p>
+</div>
+
+</footer>
 
 </body>
