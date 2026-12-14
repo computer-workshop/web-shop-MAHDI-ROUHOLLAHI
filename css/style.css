@@ -29,7 +29,7 @@ header {
     background: linear-gradient(135deg, #315580 , #14213D);
     color: white;
     text-align: center;
-    padding: 20px 20px;
+    padding: 8px 20px;
     border-radius: 0 0 20px 20px;
 
     position: sticky;
@@ -38,23 +38,25 @@ header {
 }
 
 nav {
-margin-top: 12px;
+margin-top: 5px;
 }
 
 nav a {
 color: #000000;
 text-decoration: none;
 background-color: #FCA311;
-padding: 8px 18px;
+padding: 7px 18px;
 margin: 0 6px;
-border-radius: 6px;
+border-radius: 10px;
 display: inline-block;
 font-weight: bold;
 }
 
 nav a:hover {
-background-color: #FFFFFF;
-color: #14213D;
+    transform: translateY(-5px) scale(1.05);
+    background-color: #72b1ff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    color: rgb(0, 0, 0);
 }
 
 main {
@@ -85,7 +87,7 @@ text-align: center;
 
 section a {
 display: inline-block;
-background-color: #FCA311;
+background-color: #5cc456;
 color: #000000;
 text-decoration: none;
 padding: 12px 25px;
@@ -96,8 +98,10 @@ font-weight: bold;
 }
 
 section a:hover {
-background-color: #aec7ff;
-color: #FFFFFF;
+    transform: translateY(-10px) scale(1.05);
+    background-color: #0059c5;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    color: white;
 }
 
 section h2 {
@@ -107,8 +111,8 @@ color: #b0c9ff;
 section p {
 color: #ffffff;
 font-size: 20px;
-line-height: 1.8;
-padding: 12px 100px;
+line-height: 0.01;
+padding: 8px 50px;
 }
 
 .products-container {
@@ -209,15 +213,16 @@ color: white;
     display: flex;
     flex-direction: row-reverse;
     align-items: center;
-    justify-content: center;
+    justify-content: right;
     gap: 12px;
+    font-size: 10px;
 }
 
 .site-title img {
     display: block;
-    width: 150px;
-    height: 150px;
-    max-width: 150px;
+    width: 75px;
+    height: 75px;
+    max-width: 75px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -289,8 +294,8 @@ color: white;
 
 
 .special-offers {
-    margin: 60px 20px;
-    padding: 50px 30px;
+    margin: 40px 20px;
+    padding: 20px 30px;
     text-align: center;
     background: linear-gradient(135deg, #3d2014, #804a31, #b56f4f);
     border-radius: 20px;
@@ -414,4 +419,41 @@ color: white;
 .site-footer a:hover {
     color: white;
     text-decoration: underline;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    position: sticky;
+}
+
+.header-cart {
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cart-icon {
+    font-size: 30px;
+}
+
+.cart-count {
+    background-color: #e63946;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
