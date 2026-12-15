@@ -5,22 +5,22 @@
 
 <head>
 
-    <link rel="icon" type="image/png"
-  href="images/file_00000000b40c820ab2ddbd183029893d.png">
+<link rel="icon" type="image/png"
+href="images/file_00000000b40c820ab2ddbd183029893d.png">
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>جزئیات محصول | فروشگاه پرواز</title>
 <link rel="stylesheet" href="css/style.css">
 
-</head>   
+</head> 
 
 
 
 <body>
 
 <header>
-    
+
 <a href="cart.html" class="header-cart" aria-label="سبد خرید">
 <span class="cart-icon">🛒</span>
 <span class="cart-count">0</span>
@@ -42,42 +42,183 @@
 
 </header>
 
+
+
+<div class="breadcrumb">
+    <a href="index.html">صفحه اصلی</a>
+    <span>/</span>
+    <a href="products.html">محصولات</a>
+    <span>/</span>
+    <span>توپ MIKASA V300W</span>
+</div>
+
+
+
 <main>
 
 <section class="product-details">
 
 <div class="product-image">
-
 <img src="images/توپ والیبال.jpg" alt="توپ والیبال">
-
 </div>
-
 
 <div class="product-info">
 
 <h2>توپ والیبال MIKASA V300W</h2>
+
 <p>مناسب برای تمرین و مسابقه</p>
 
-<details class="product-description">
-<summary>معرفی کالا</summary>
+<div class="product-options">
 
-<div class="description-content">
+<div class="option-group">
+<label for="product-color">رنگ:</label>
+<select id="product-color">
+<option value="">انتخاب کنید</option>
+<option value="زرد و آبی">زرد و آبی</option>
+<option value="سفید و آبی">سفید و قرمز</option>
+</select>
+</div>
 
-<p> انتخاب توپ مناسب برای تمرین و مسابقات یکی از چالش های مهم رو به روی هر آکادمی و مربی می باشد.</p>
-<p> یکی از شناخته شده ترین برند های توپ والیبال برند میکاسا می باشد که توپ هایی با کیفیت و مورد تایید فدراسیون جهانی والیبال تولید میکند.</p>
-<p>  توپ والیبال میکاسا MIKASA V300W مخصوص والیبال، توپی فوق العاده نرم محصولی از شرکت میکاسا می باشد که مناسب برای تمرینات و مسابقات است.</p>
+<div class="option-group">
+<label for="product-size">سایز:</label>
+<select id="product-size">
+<option value="">انتخاب کنید</option>
+<option value="5">سایز 5</option>
+</select>
+</div>
+
+
+
+
+<div class="option-group quantity-group">
+
+    <label for="product-quantity">تعداد:</label>
+
+    <input
+        type="number"
+        id="product-quantity"
+        min="1"
+        value="1"
+        step="1"
+    >
 
 </div>
 
-</details>
 
-<p>قیمت: 15,000,000 تومان</p>
-<button id="product-add" class="add-to-cart">افزودن به سبد</button>
-<a href="products.html">بازگشت به محصولات</a>
 
- </div>
+
+
+</div>
+
+<p class="product-price">قیمت: 15,000,000 تومان</p>
+
+<button id="product-add" class="add-to-cart">
+افزودن به سبد خرید
+</button>
+
+</div>
 
 </section>
+
+<section class="product-description">
+
+<h2>معرفی کالا</h2>
+
+<div class="description-content">
+
+<p>انتخاب توپ مناسب برای تمرین و مسابقات یکی از چالش‌های مهم روبه‌روی هر آکادمی و مربی است.</p>
+
+<p>یکی از شناخته‌شده‌ترین برندهای توپ والیبال، برند میکاسا است که توپ‌هایی باکیفیت و مورد تأیید فدراسیون جهانی والیبال تولید می‌کند.</p>
+
+<p>توپ والیبال میکاسا MIKASA V200W محصولی مناسب برای تمرینات و مسابقات والیبال است.</p>
+
+</div>
+
+</section>
+
+<section class="product-specifications">
+
+<h2>مشخصات محصول</h2>
+
+<table class="specifications-table">
+
+<tr>
+<th>مشخصات</th>
+<th>توضیحات</th>
+</tr>
+
+<tr>
+<td>برند</td>
+<td>MIKASA</td>
+</tr>
+
+<tr>
+<td>مدل</td>
+<td>V200W</td>
+</tr>
+
+<tr>
+<td>نوع محصول</td>
+<td>توپ والیبال</td>
+</tr>
+
+<tr>
+<td>کاربرد</td>
+<td>تمرین و مسابقه</td>
+</tr>
+
+<tr>
+<td>سایز</td>
+<td>5</td>
+</tr>
+
+</table>
+
+</section>
+
+
+
+<section class="similar-products">
+
+    <h2>محصولات مشابه</h2>
+
+    <div class="products-container">
+
+<div class="products-card">
+<span class="discount-badge">20٪ تخفیف</span>
+<a href="product.html" class="products-link">
+<img src="images/توپ والیبال2.jpg" alt="توپ والیبال">
+<h2>توپ والیبال MOLTEN</h2>
+</a>
+<div class="offer-price">
+<del>5,000,000 تومان</del>
+<strong>4,000,000 تومان</strong>
+</div>
+<button type="button" class="add-to-cart">افزودن به سبد خرید</button>
+</div>
+
+<div class="products-card">
+<a href="product.html" class="products-link">
+<img src="images/زانوبند والیبال.jpg" alt="زانوبند والیبال">
+<h2>زانوبند والیبال</h2>
+</a>
+<p>قیمت: 1,000,000 تومان</p>
+<button type="button" class="add-to-cart">افزودن به سبد خرید</button>
+</div>
+
+<div class="products-card">
+<a href="product.html" class="products-link">
+<img src="images/کفش والیبال2 (1).jpg" alt="کفش والیبال">
+<h2>کفش والیبال NIKE</h2>
+</a>
+<p>قیمت: 10,000,000 تومان</p>
+<button type="button" class="add-to-cart">افزودن به سبد خرید</button>
+</div>
+
+    </div>
+
+</section>
+
 
 </main>
 
@@ -94,8 +235,8 @@
 <p>
 لینک گیت‌ هاب:
 <a href="https://github.com/MAHDI-ROUHOLLAHI"
-   target="_blank"
-   rel="noopener noreferrer">
+ target="_blank"
+ rel="noopener noreferrer">
 GitHub
 </a>
 </p>
