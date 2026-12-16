@@ -333,13 +333,6 @@ color: white;
 text-decoration: underline;
 }
 
-header {
-position: sticky;
-top: 0;
-z-index: 1000;
-position: sticky;
-}
-
 .header-cart {
 position: absolute;
 top: 12px;
@@ -710,10 +703,6 @@ margin-bottom: 25px;
 .similar-products .products-container {
 grid-template-columns: repeat(3, minmax(0, 1fr));
 gap: 20px;
-}
-
-.similar-products .product-card {
-min-width: 0;
 }
 
 
@@ -1098,4 +1087,19 @@ color: #14213D;
 .orders-button:hover {
 background-color: #14213D;
 color: white;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.cart-content:not([hidden]) {
+    display: flex;
 }
