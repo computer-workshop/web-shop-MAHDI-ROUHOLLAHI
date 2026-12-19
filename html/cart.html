@@ -4,14 +4,14 @@
 
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=1200">
 
 <link rel="icon" type="image/png"
-href="images/file_00000000b40c820ab2ddbd183029893d.png">
+href="../images/file_00000000b40c820ab2ddbd183029893d.png">
 
 <title>سبد خرید | فروشگاه پرواز</title>
 
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../css/style.css">
 </head>
 
 <body>
@@ -24,7 +24,7 @@ href="images/file_00000000b40c820ab2ddbd183029893d.png">
 </a>
 
 <div class="site-title">
-<img src="images/file_00000000b40c820ab2ddbd183029893d.png"
+<img src="../images/file_00000000b40c820ab2ddbd183029893d.png"
 alt="لوگوی فروشگاه پرواز">
 
 <h1>فروشگاه تخصصی والیبال پرواز</h1>
@@ -57,66 +57,46 @@ alt="لوگوی فروشگاه پرواز">
 
 </section>
 
-<section class="cart-content">
 
-<div class="cart-items">
+<section class="cart-content" id="cart-content" hidden>
 
-<div class="cart-item">
+<h2>محصولات سبد خرید</h2>
 
-<img src="images/توپ والیبال.jpg"
-alt="توپ والیبال">
+<div id="cart-items" class="cart-items"></div>
 
-<h3>توپ والیبال MIKASA V200W</h3>
-
-<p class="unit-price">۱۵,۰۰۰,۰۰۰ تومان</p>
-
-<div class="quantity-control">
-<button type="button">+</button>
-<span>۱</span>
-<button type="button">-</button>
-</div>
-
-<p class="item-total">۱۵,۰۰۰,۰۰۰ تومان</p>
-
-<button type="button" class="remove-item">
-حذف
-</button>
-
-</div>
-
-</div>
 
 <div class="cart-summary">
 
 <h2>خلاصه سفارش</h2>
 
 <div class="summary-row">
-<span>جمع کل:</span>
-<span>۱۵,۰۰۰,۰۰۰ تومان</span>
+<span>جمع کل محصولات:</span>
+<span id="cart-subtotal">۰ تومان</span>
 </div>
 
 <div class="summary-row">
 <span>هزینه ارسال:</span>
-<span>۵۰,۰۰۰ تومان</span>
+<span>رایگان</span>
 </div>
 
 <div class="summary-row">
 <span>تخفیف:</span>
-<span>۰ تومان</span>
+<span id="cart-discount">۰ تومان</span>
 </div>
 
 <div class="summary-row final-price">
 <span>مبلغ نهایی:</span>
-<span>۱۵,۰۵۰,۰۰۰ تومان</span>
+<span id="cart-final-total">۰ تومان</span>
 </div>
 
-<a href="checkout.html" class="checkout-button">
-پرداخت
+<a href="payment.html" class="checkout-button">
+پرداخت و تکمیل سفارش
 </a>
 
 </div>
 
 </section>
+
 
 </main>
 
@@ -141,5 +121,12 @@ GitHub
 
 </footer>
 
+
+<script src="../java script/storage.js"></script>
+<script src="../java script/script.js"></script>
+
+
 </body>
+
+
 </html>
