@@ -195,7 +195,7 @@ renderCart();
 const productsData = {
 1: {
 name: "توپ والیبال MIKASA V300W",
-image: "../images/توپ والیبال.jpg",
+image: "./images/توپ والیبال.jpg",
 price: 15000000,
 description: "مناسب برای تمرین و مسابقه",
 introduction: [
@@ -214,7 +214,7 @@ sizes: ["5"]
 
 2: {
 name: "کفش والیبال ADIDAS",
-image: "../images/کفش والیبال.jpg",
+image: "./images/کفش والیبال.jpg",
 price: 7000000,
 description: "کفشی راحت مناسب تمرین و مسایقه",
 introduction: [
@@ -233,7 +233,7 @@ sizes: ["40", "41", "42", "43", "44"]
 
 3: {
 name: "لباس والیبال",
-image: "../images/لباس والیبال.jpg",
+image: "./images/لباس والیبال.jpg",
 price: 2000000,
 description: "لباس ورزشی تیمی والیبال",
 introduction: [
@@ -251,7 +251,7 @@ sizes: ["S", "M", "L", "XL"]
 
 4: {
 name: "توپ والیبال MOLTEN",
-image: "../images/توپ والیبال2.jpg",
+image: "./images/توپ والیبال2.jpg",
 price: 4000000,
 description: "توپ مناسب تمرین و مسابقه",
 introduction: [
@@ -270,7 +270,7 @@ sizes: ["5"]
 
 5: {
 name: "کفش والیبال NIKE",
-image: "../images/کفش والیبال2 (1).jpg",
+image: "./images/کفش والیبال2 (1).jpg",
 price: 10000000,
 description: "کفش والیبال برای حرفه ای ها!!",
 introduction: [
@@ -289,7 +289,7 @@ sizes: ["40", "41", "42", "43", "44"]
 
 6: {
 name: "لباس والیبال 2",
-image: "../images/لباس والیبال2.jpg",
+image: "./images/لباس والیبال2.jpg",
 price: 1800000,
 description: "لباس ورزشی تیمی والیبال",
 introduction: [
@@ -307,7 +307,7 @@ sizes: ["S", "M", "L", "XL"]
 
 7: {
 name: "زانوبند والیبال",
-image: "../images/زانوبند والیبال.jpg",
+image: "./images/زانوبند والیبال.jpg",
 price: 1000000,
 description: "زانوبند آتل دار مناسب تمرین و مسابقه",
 introduction: [
@@ -325,7 +325,7 @@ sizes: [ "M", "L"]
 
 8: {
 name: "چسب تیپ",
-image: "../images/چسب تیپ.jpg",
+image: "./images/چسب تیپ.jpg",
 price: 500000,
 description: "چسب مناسب استفاده ورزشی",
 introduction: [
