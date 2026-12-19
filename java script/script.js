@@ -32,31 +32,31 @@ updateCartCount();
 
 document.querySelectorAll(".products-card .add-to-cart, .offer-card .add-to-cart").forEach(button => {
 
-    button.addEventListener("click", function () {
+button.addEventListener("click", function () {
 
-        const card = button.closest(".products-card, .offer-card");
+const card = button.closest(".products-card, .offer-card");
 
-        if (!card || !card.dataset.id) return;
+if (!card || !card.dataset.id) return;
 
-        const productInfo = productsData[card.dataset.id];
-        const image = card.querySelector("img");
+const productInfo = productsData[card.dataset.id];
+const image = card.querySelector("img");
 
-        if (!productInfo || !image) return;
+if (!productInfo || !image) return;
 
-        const product = {
-            id: card.dataset.id,
-            name: card.dataset.name,
-            price: Number(card.dataset.price),
-            image: image.getAttribute("src"),
-            color: productInfo.colors[0] || "",
-            size: productInfo.sizes[0] || "",
-            qty: 1
-        };
+const product = {
+id: card.dataset.id,
+name: card.dataset.name,
+price: Number(card.dataset.price),
+image: image.getAttribute("src"),
+color: productInfo.colors[0] || "",
+size: productInfo.sizes[0] || "",
+qty: 1
+};
 
-        addToCart(product);
-        updateProductControls();
+addToCart(product);
+updateProductControls();
 
-    });
+});
 
 });
 
@@ -346,134 +346,134 @@ sizes: []
 // ساخت دکمه های کنترل تعداد محصول
 function productControlsHTML(item, id, color, size) {
 
-    return `
-        <button type="button"
-            data-product-action="decrease"
-            data-id="${id}"
-            data-color="${color}"
-            data-size="${size}">−</button>
+return `
+<button type="button"
+data-product-action="decrease"
+data-id="${id}"
+data-color="${color}"
+data-size="${size}">−</button>
 
-        <span>${item.qty}</span>
+<span>${item.qty}</span>
 
-        <button type="button"
-            data-product-action="increase"
-            data-id="${id}"
-            data-color="${color}"
-            data-size="${size}">+</button>
+<button type="button"
+data-product-action="increase"
+data-id="${id}"
+data-color="${color}"
+data-size="${size}">+</button>
 
-        <button type="button"
-            class="remove-item"
-            data-product-action="remove"
-            data-id="${id}"
-            data-color="${color}"
-            data-size="${size}">حذف</button>
-    `;
+<button type="button"
+class="remove-item"
+data-product-action="remove"
+data-id="${id}"
+data-color="${color}"
+data-size="${size}">حذف</button>
+`;
 }
 
 
 // به روزرسانی دکمه های محصولات
 function updateProductControls() {
 
-    const cart = getCart();
+const cart = getCart();
 
-    // کارت های صفحه اصلی و صفحه محصولات
-    document.querySelectorAll(".products-card, .offer-card")
-    .forEach(card => {
+// کارت های صفحه اصلی و صفحه محصولات
+document.querySelectorAll(".products-card, .offer-card")
+.forEach(card => {
 
-        const addButton = card.querySelector(".add-to-cart");
+const addButton = card.querySelector(".add-to-cart");
 
-        if (!addButton) return;
+if (!addButton) return;
 
-        const id = String(card.dataset.id);
-        const info = productsData[id];
+const id = String(card.dataset.id);
+const info = productsData[id];
 
-        if (!info) return;
+if (!info) return;
 
-        const color = info.colors[0] || "";
-        const size = info.sizes[0] || "";
+const color = info.colors[0] || "";
+const size = info.sizes[0] || "";
 
-        const item = cart.find(item =>
-            String(item.id) === id &&
-            (item.color || "") === color &&
-            (item.size || "") === size
-        );
+const item = cart.find(item =>
+String(item.id) === id &&
+(item.color || "") === color &&
+(item.size || "") === size
+);
 
-        let controls = card.querySelector(".product-cart-controls");
+let controls = card.querySelector(".product-cart-controls");
 
-        if (!controls) {
+if (!controls) {
 
-            controls = document.createElement("div");
-            controls.className = "quantity-control product-cart-controls";
+controls = document.createElement("div");
+controls.className = "quantity-control product-cart-controls";
 
-            addButton.insertAdjacentElement("afterend", controls);
-        }
+addButton.insertAdjacentElement("afterend", controls);
+}
 
-        addButton.style.display = item ? "none" : "";
-        controls.style.display = item ? "flex" : "none";
+addButton.style.display = item ? "none" : "";
+controls.style.display = item ? "flex" : "none";
 
-        controls.innerHTML = item
-            ? productControlsHTML(item, id, color, size)
-            : "";
+controls.innerHTML = item
+? productControlsHTML(item, id, color, size)
+: "";
 
-    });
+});
 
 
-    // دکمه صفحه جزئیات محصول
-    const detailButton = document.querySelector("#product-add");
+// دکمه صفحه جزئیات محصول
+const detailButton = document.querySelector("#product-add");
 
-    if (detailButton) {
+if (detailButton) {
 
-        const id = new URLSearchParams(window.location.search).get("id");
+const id = new URLSearchParams(window.location.search).get("id");
 
-        const colorSelect = document.querySelector("#product-color");
-        const sizeSelect = document.querySelector("#product-size");
+const colorSelect = document.querySelector("#product-color");
+const sizeSelect = document.querySelector("#product-size");
 
-        // اگر محصول قبلاً در سبد بوده، انتخاب قبلی را نشان بده
-        const savedItem = cart.find(item => String(item.id) === id);
+// اگر محصول قبلاً در سبد بوده، انتخاب قبلی را نشان بده
+const savedItem = cart.find(item => String(item.id) === id);
 
-        if (savedItem) {
+if (savedItem) {
 
-            if (colorSelect && !colorSelect.value) {
-                colorSelect.value = savedItem.color || "";
-            }
+if (colorSelect && !colorSelect.value) {
+colorSelect.value = savedItem.color || "";
+}
 
-            if (sizeSelect && !sizeSelect.value) {
-                sizeSelect.value = savedItem.size || "";
-            }
+if (sizeSelect && !sizeSelect.value) {
+sizeSelect.value = savedItem.size || "";
+}
 
-        }
+}
 
-        const color = colorSelect ? colorSelect.value : "";
-        const size = sizeSelect ? sizeSelect.value : "";
+const color = colorSelect ? colorSelect.value : "";
+const size = sizeSelect ? sizeSelect.value : "";
 
-        const item = cart.find(item =>
-            String(item.id) === id &&
-            (item.color || "") === color &&
-            (item.size || "") === size
-        );
+const item = cart.find(item =>
+String(item.id) === id &&
+(item.color || "") === color &&
+(item.size || "") === size
+);
 
-        let controls = document.querySelector("#product-detail-controls");
+let controls = document.querySelector("#product-detail-controls");
 
-        if (!controls) {
+if (!controls) {
 
-            controls = document.createElement("div");
-            controls.id = "product-detail-controls";
-            controls.className = "quantity-control product-cart-controls";
+controls = document.createElement("div");
+controls.id = "product-detail-controls";
+controls.className = "quantity-control product-cart-controls";
 
-            detailButton.insertAdjacentElement("afterend", controls);
-        }
+detailButton.insertAdjacentElement("afterend", controls);
+}
 
-        detailButton.style.display = item ? "none" : "";
-        controls.style.display = item ? "flex" : "none";
+detailButton.style.display = item ? "none" : "";
+controls.style.display = item ? "flex" : "none";
 
-        controls.innerHTML = item
-            ? productControlsHTML(item, id, color, size)
-            : "";
+controls.innerHTML = item
+? productControlsHTML(item, id, color, size)
+: "";
 
-        if (colorSelect) colorSelect.onchange = updateProductControls;
-        if (sizeSelect) sizeSelect.onchange = updateProductControls;
+if (colorSelect) colorSelect.onchange = updateProductControls;
+if (sizeSelect) sizeSelect.onchange = updateProductControls;
 
-    }
+}
 
 }
 
@@ -481,46 +481,46 @@ function updateProductControls() {
 // عملکرد دکمه های کنترل تعداد
 document.addEventListener("click", function(event) {
 
-    const button = event.target.closest("button[data-product-action]");
+const button = event.target.closest("button[data-product-action]");
 
-    if (!button) return;
+if (!button) return;
 
-    const id = button.dataset.id;
-    const color = button.dataset.color || "";
-    const size = button.dataset.size || "";
-    const action = button.dataset.productAction;
+const id = button.dataset.id;
+const color = button.dataset.color || "";
+const size = button.dataset.size || "";
+const action = button.dataset.productAction;
 
-    const cart = getCart();
+const cart = getCart();
 
-    const index = cart.findIndex(item =>
-        String(item.id) === id &&
-        (item.color || "") === color &&
-        (item.size || "") === size
-    );
+const index = cart.findIndex(item =>
+String(item.id) === id &&
+(item.color || "") === color &&
+(item.size || "") === size
+);
 
-    if (index === -1) return;
+if (index === -1) return;
 
-    if (action === "increase") {
-        cart[index].qty++;
-    }
+if (action === "increase") {
+cart[index].qty++;
+}
 
-    else if (action === "decrease") {
+else if (action === "decrease") {
 
-        if (cart[index].qty > 1) {
-            cart[index].qty--;
-        }
+if (cart[index].qty > 1) {
+cart[index].qty--;
+}
 
-    }
+}
 
-    else if (action === "remove") {
-        cart.splice(index, 1);
-    }
+else if (action === "remove") {
+cart.splice(index, 1);
+}
 
-    saveCart(cart);
+saveCart(cart);
 
-    updateCartCount();
-    renderCart();
-    updateProductControls();
+updateCartCount();
+renderCart();
+updateProductControls();
 
 });
 

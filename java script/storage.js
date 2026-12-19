@@ -1,28 +1,28 @@
 
 function getCart() {
-    const savedCart = localStorage.getItem("cart");
+const savedCart = localStorage.getItem("cart");
 
-    if (savedCart) {
-        return JSON.parse(savedCart);
-    }
+if (savedCart) {
+return JSON.parse(savedCart);
+}
 
-    // انتقال اطلاعات ذخیره‌شده قبلی
-    const oldCart = JSON.parse(localStorage.getItem("parvaz_cart")) || [];
+// انتقال اطلاعات ذخیره‌شده قبلی
+const oldCart = JSON.parse(localStorage.getItem("parvaz_cart")) || [];
 
-    const cart = oldCart.map(item => ({
-        id: item.id,
-        name: item.name,
-        price: item.price,
-        image: item.image,
-        qty: item.qty || item.quantity || 1
-    }));
+const cart = oldCart.map(item => ({
+id: item.id,
+name: item.name,
+price: item.price,
+image: item.image,
+qty: item.qty || item.quantity || 1
+}));
 
-    saveCart(cart);
-    localStorage.removeItem("parvaz_cart");
+saveCart(cart);
+localStorage.removeItem("parvaz_cart");
 
-    return cart;
+return cart;
 }
 
 function saveCart(cart) {
-    localStorage.setItem("cart", JSON.stringify(cart));
+localStorage.setItem("cart", JSON.stringify(cart));
 }
