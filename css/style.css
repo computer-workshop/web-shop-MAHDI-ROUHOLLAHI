@@ -8,6 +8,7 @@ font-family: "Mj Tehran";
 src: url("../fonts/B Titr Bold_0.ttf") format("truetype");
 }
 
+
 body {
 font-family: "B Nazanin", serif;
 direction: rtl;
@@ -115,6 +116,8 @@ line-height: 0.01;
 padding: 8px 50px;
 }
 
+
+
 .site-title {
 display: flex;
 flex-direction: row-reverse;
@@ -178,6 +181,10 @@ align-items: center;
 text-align: center;
 }
 
+.category-card {
+transition: all 0.3s ease;
+}
+
 .category-card:hover {
 transform: translateY(-10px) scale(1.05);
 background-color: #0059c5;
@@ -194,8 +201,9 @@ margin-bottom: 15px;
 margin: 0;
 }
 
+
 .special-offers {
-margin: 40px 20px;
+margin: 40px auto;
 padding: 20px 30px;
 text-align: center;
 background: linear-gradient(135deg, #3d2014, #804a31, #b56f4f);
@@ -214,7 +222,7 @@ margin-bottom: 35px;
 
 .offers-container {
 display: grid;
-grid-template-columns: repeat(3, minmax(0, 1fr));
+grid-template-columns: repeat(4, minmax(0, 1fr));
 gap: 30px;
 max-width: 1000px;
 margin: auto;
@@ -355,6 +363,79 @@ align-items: center;
 justify-content: center;
 }
 
+/* مزایای فروشگاه */
+
+.store-benefits {
+margin: 50px 20px;
+padding: 30px 25px;
+text-align: center;
+background-color: #f1f4f8;
+border-radius: 20px;
+}
+
+.store-benefits h2 {
+color: #14213D;
+margin-bottom: 30px;
+}
+
+.benefits-container {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 25px;
+max-width: 1000px;
+margin: auto;
+}
+
+.benefit-card {
+background-color: white;
+padding: 25px 15px;
+border-radius: 15px;
+box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+transition: 0.3s;
+}
+
+.benefit-card:hover {
+transform: translateY(-7px);
+box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.benefit-icon {
+font-size: 45px;
+margin-bottom: 12px;
+}
+
+.benefit-card h3 {
+color: #14213D;
+margin-bottom: 12px;
+}
+
+.benefit-card div:last-child {
+color: #555;
+font-size: 15px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .products-container {
 display: grid;
 grid-template-columns: repeat(3, 1fr);
@@ -367,7 +448,7 @@ background-color: #ffffff;
 padding: 20px;
 border-radius: 12px;
 text-align: center;
-box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
 position: relative;
 }
 
@@ -393,6 +474,7 @@ transform: translateY(-8px);
 box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
 
+
 .search-box {
 display: flex;
 justify-content: center;
@@ -411,6 +493,7 @@ font-family: inherit;
 font-size: 16px;
 box-sizing: border-box;
 }
+
 
 .search-box button {
 background-color: #115098;
@@ -447,6 +530,18 @@ background-color: #14213D;
 color: white;
 }
 
+.category-filters .category-btn {
+border: none;
+font-family: inherit;
+font-size: 16px;
+cursor: pointer;
+}
+
+.category-filters .category-btn.active {
+background-color: #FCA311;
+color: #14213D;
+}
+
 .products-link {
 display: block;
 color: #14213D;
@@ -479,6 +574,53 @@ background-color: #14213D;
 color: white;
 }
 
+.product-cart-controls {
+align-items: center;
+justify-content: center;
+gap: 10px;
+margin-top: 10px;
+}
+
+.product-cart-controls button {
+cursor: pointer;
+padding: 6px 12px;
+}
+
+/* دکمه حذف محصول */
+
+.product-cart-controls button[data-product-action="remove"] {
+background-color: #dc3545;
+color: white;
+border: none;
+border-radius: 6px;
+padding: 7px 13px;
+min-width: 55px;
+cursor: pointer;
+font-family: inherit;
+}
+
+.product-cart-controls button[data-product-action="remove"]:hover {
+background-color: #b02a37;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .product-details {
 display: flex;
 align-items: center;
@@ -507,12 +649,12 @@ font-family: inherit;
 font-size: 16px;
 font-weight: bold;
 cursor: pointer;
-margin-top: 10px;
+margin-top: 10px;  
 }
 
 .product-info button:hover {
    transform: translateY(-8px);
-box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); 
 }
 
 .product-info h2 {
@@ -525,6 +667,7 @@ width: 350px;
 max-width: 400px;
 border-radius: 12px;
 }
+
 
 .product-options {
 display: flex;
@@ -560,6 +703,7 @@ font-weight: bold;
 color: #14213D;
 margin: 20px 0;
 }
+
 
 .product-description,
 .product-specifications {
@@ -626,6 +770,7 @@ text-decoration: none;
 color: #FCA311;
 }
 
+
 .quantity-group input {
 width: 100px;
 padding: 10px;
@@ -635,6 +780,7 @@ font-family: inherit;
 font-size: 16px;
 box-sizing: border-box;
 }
+
 
 .similar-products {
 margin: 50px 0 30px;
@@ -654,6 +800,28 @@ grid-template-columns: repeat(3, minmax(0, 1fr));
 gap: 20px;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .cart-page {
 max-width: 1100px;
 margin: 35px auto;
@@ -665,6 +833,7 @@ color: #14213D;
 text-align: center;
 margin-bottom: 35px;
 }
+
 
 .cart-empty {
 background-color: white;
@@ -703,6 +872,7 @@ margin-top: 15px;
 background-color: #315580;
 color: white;
 }
+
 
 .cart-content {
 display: none;
@@ -768,6 +938,7 @@ border-radius: 7px;
 cursor: pointer;
 }
 
+
 .cart-summary {
 flex: 1;
 background-color: white;
@@ -813,6 +984,35 @@ margin-top: 25px;
 background-color: #315580;
 color: white;
 }
+
+.cart-content:not([hidden]) {
+display: block;
+}
+
+.cart-summary {
+width: 100%;
+max-width: 480px;
+box-sizing: border-box;
+margin: 30px 0 0 auto;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 .checkout-page {
 max-width: 750px;
@@ -908,6 +1108,28 @@ background-color: #315580;
 color: white;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 .confirmation-page {
 max-width: 800px;
 margin: 50px auto;
@@ -972,3 +1194,213 @@ color: #14213D;
 background-color: #14213D;
 color: white;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.order-card {
+margin-top: 25px;
+padding: 20px;
+background-color: #fff;
+border: 1px solid #ddd;
+border-radius: 12px;
+text-align: right;
+}
+
+.order-card h3 {
+color: #14213D;
+}
+
+.orders-table {
+width: 100%;
+border-collapse: collapse;
+margin: 20px 0;
+}
+
+.orders-table th,
+.orders-table td {
+border: 1px solid #ddd;
+padding: 12px;
+text-align: center;
+}
+
+.orders-table th {
+background-color: #14213D;
+color: white;
+}
+
+.order-info {
+margin-top: 15px;
+padding: 15px;
+background-color: #f5f5f5;
+border-radius: 8px;
+text-align: right;
+}
+
+.order-info p {
+margin: 8px 0;
+line-height: 1.8;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    /* کوچک تر شدن فاصله کارت ها */
+    .products-container,
+    .offers-container,
+    .categories-container,
+    .benefits-container {
+        max-width: 100%;
+        gap: 10px;
+        padding: 8px;
+    }
+
+    .products-card,
+    .offer-card {
+        min-width: 0;
+        padding: 10px;
+    }
+
+    /* تصاویر */
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* سبد خرید و سفارش */
+    .cart-content,
+    .cart-item,
+    .cart-summary,
+    .checkout-form,
+    .confirmation-box,
+    .order-card {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .orders-table {
+        width: 100%;
+        table-layout: fixed;
+    }
+
+    .orders-table th,
+    .orders-table td {
+        overflow-wrap: anywhere;
+    }
+
+    /* دکمه ها و ورودی ها */
+    button,
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    /* منوی همبرگری */
+
+.mobile-menu {
+    display: none;
+}
+
+/* نمایش منو در گوشی */
+
+@media screen and (max-device-width: 768px) {
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .mobile-menu {
+        display: block;
+        position: relative;
+        width: max-content;
+        margin: 10px 60px 10px auto;
+    }
+
+    .mobile-menu summary {
+        list-style: none;
+        cursor: pointer;
+        background-color: #FCA311;
+        color: #14213D;
+        padding: 9px 25px;
+        border-radius: 8px;
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .mobile-menu-links {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 50%;
+        transform: translateX(50%);
+        width: 210px;
+        background-color: #14213D;
+        padding: 10px;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        z-index: 1100;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .mobile-menu-links a {
+        display: block;
+        text-align: center;
+        margin: 0;
+        padding: 10px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+.site-title {
+display: flex;
+flex-direction: row-reverse;
+align-items: center;
+justify-content: center;
+gap: 12px;
+font-size: 15px;
+}
+
+}
+
+
