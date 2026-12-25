@@ -4,13 +4,18 @@ src: url("../fonts/B-NAZANIN.ttf") format("truetype");
 }
 
 @font-face {
-font-family: "Mj Tehran";
+font-family: "B Titr Bold";
 src: url("../fonts/B Titr Bold_0.ttf") format("truetype");
+}
+
+:root {
+--main-font: "B Nazanin", serif;
+--heading-font: "B Titr Bold", sans-serif;
 }
 
 
 body {
-font-family: "B Nazanin", serif;
+font-family: var(--main-font);
 direction: rtl;
 margin: 0;
 background: linear-gradient(135deg, #aed6ff, #b5d5ff, #a0d3ff);
@@ -18,11 +23,11 @@ background: linear-gradient(135deg, #aed6ff, #b5d5ff, #a0d3ff);
 }
 
 h1, h2 {
-font-family: "B Titr Bold_0", sans-serif;
+font-family: var(--heading-font);
 }
 
 p {
-font-family: "B Nazanin", serif;
+font-family: var(--main-font);
 font-size: 20px;
 }
 
@@ -89,7 +94,7 @@ justify-content: right;
 gap: 12px;
 font-size: 10px;
 text-decoration: none;
-font-family: "B Titr Bold_0", sans-serif;
+font-family: var(--heading-font);
 }
 
 .site-title img {
@@ -643,7 +648,7 @@ flex: 1;
 }
 
 .product-info button {
-  background-color: #FCA311;
+background-color: #FCA311;
 color: #14213D;
 border: none;
 padding: 12px 20px;
@@ -652,16 +657,16 @@ font-family: inherit;
 font-size: 16px;
 font-weight: bold;
 cursor: pointer;
-margin-top: 10px;  
+margin-top: 10px;
 }
 
 .product-info button:hover {
-   transform: translateY(-8px);
+ transform: translateY(-8px);
 box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); 
 }
 
 .product-info h2 {
-font-family: "B Nazanin", serif;
+font-family: var(--main-font);
 color: #1b205d;
 }
 
@@ -1348,60 +1353,78 @@ min-width: 0;
 
 /* منوی همبرگری */
 
-.mobile-menu {
+/* صفحه بزرگ */
+#menu-toggle {
 display: none;
 }
 
-/* نمایش منو در گوشی */
-
-@media screen and (max-device-width: 768px) {
-
-.desktop-nav {
+#main-nav {
 display: none;
 }
 
-.mobile-menu {
-display: block;
+@media screen and (max-device-width: 800px) {
+
+header {
 position: relative;
-width: max-content;
-margin: 10px 60px 10px auto;
+max-width: 100%;
+box-sizing: border-box;
+}
 }
 
-.mobile-menu summary {
-list-style: none;
-cursor: pointer;
+/* صفحه کوچک */
+@media screen and (max-device-width: 600px) {
+
+header {
+position: relative;
+max-width: 100%;
+box-sizing: border-box;
+}
+
+header .desktop-nav {
+display: none !important;
+}
+
+header #menu-toggle {
+display: block !important;
+position: absolute;
+right: 15px;
+bottom: 10px;
+z-index: 9999;
 background-color: #FCA311;
 color: #14213D;
-padding: 9px 25px;
-border-radius: 8px;
-font-weight: bold;
-font-size: 17px;
+border: none;
+border-radius: 6px;
+padding: 7px 12px;
+font-size: 20px;
+cursor: pointer;
 }
 
-.mobile-menu summary::-webkit-details-marker {
+header #main-nav {
 display: none;
-}
-
-.mobile-menu-links {
 position: absolute;
-top: calc(100% + 8px);
-right: 50%;
-transform: translateX(50%);
+top: 100%;
+right: 10px;
 width: 210px;
-background-color: #14213D;
+max-width: calc(100vw - 40px);
+background-color: #FCA311;
 padding: 10px;
 border-radius: 10px;
-display: flex;
 flex-direction: column;
 gap: 8px;
-z-index: 1100;
+z-index: 9998;
+box-sizing: border-box;
 box-shadow: 0 5px 15px rgba(0,0,0,0.3);
 }
 
-.mobile-menu-links a {
+header #main-nav.active {
+display: flex !important;
+}
+
+header #main-nav a {
 display: block;
+color: #14213D;
+text-decoration: none;
 text-align: center;
-margin: 0;
 padding: 10px;
 width: 100%;
 box-sizing: border-box;
@@ -1414,8 +1437,13 @@ align-items: center;
 justify-content: center;
 gap: 12px;
 font-size: 15px;
+max-width: 100%;
+box-sizing: border-box;
 }
 
+/* جلوگیری از اسکرول افقی */
+body {
+max-width: 100%;
+overflow-x: hidden;
 }
-
-
+}
