@@ -1292,7 +1292,7 @@ margin: 15px auto 0;
 }
 
 .received-order-button:hover {
-background-color: #0b4f2f;
+background-color: #05331e;
 }
 
 
@@ -1406,7 +1406,7 @@ top: 100%;
 right: 10px;
 width: 210px;
 max-width: calc(100vw - 40px);
-background-color: #FCA311;
+background-color: #14213D;
 padding: 10px;
 border-radius: 10px;
 flex-direction: column;

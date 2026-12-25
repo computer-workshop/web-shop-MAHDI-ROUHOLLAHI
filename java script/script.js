@@ -1,15 +1,15 @@
 document.addEventListener("click", function(event) {
+    const link = event.target.closest(".products-link");
+    if (!link) return;
 
-const link = event.target.closest(".products-link");
+    const card = link.closest(".products-card, .offer-card");
+    if (!card || !card.dataset.id) return;
 
-if (!link) return;
+    event.preventDefault();
 
-const card = link.closest(".products-card");
+    localStorage.setItem("selectedProductId", card.dataset.id);
 
-if (!card) return;
-
-localStorage.setItem("selectedProductId", card.dataset.id);
-
+    window.location.href = link.href;
 });
 
 
@@ -915,9 +915,6 @@ filterProducts();
 });
 
 });
-
-
-addToCart
 
 
 
