@@ -788,6 +788,8 @@ ${Number(order.finalTotal).toLocaleString("fa-IR")}
 
 </div>
 
+<button class="received-order-button" data-order-id="${order.code}"> سفارش را دریافت کردم </button>
+
 </div>
 
 `).join("");
@@ -795,6 +797,28 @@ ${Number(order.finalTotal).toLocaleString("fa-IR")}
 }
 
 renderOrders();
+
+const ordersContainer = document.querySelector("#orders-container");
+
+if (ordersContainer) {
+ordersContainer.addEventListener("click", function(event) {
+
+const button = event.target.closest(".received-order-button");
+
+if (!button) return;
+
+const orderId = button.dataset.orderId;
+const orders = getOrders();
+
+const updatedOrders = orders.filter(order =>
+String(order.code) !== orderId
+);
+
+saveOrders(updatedOrders);
+renderOrders();
+
+});
+}
 
 // جستجو و دسته بندی محصولات
 
