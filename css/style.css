@@ -1362,7 +1362,7 @@ display: none;
 display: none;
 }
 
-@media screen and (max-device-width: 800px) {
+@media screen and (max-device-width: 900px) {
 
 header {
 position: relative;
