@@ -1,3 +1,17 @@
+document.addEventListener("click", function(event) {
+
+const link = event.target.closest(".products-link");
+
+if (!link) return;
+
+const card = link.closest(".products-card");
+
+if (!card) return;
+
+localStorage.setItem("selectedProductId", card.dataset.id);
+
+});
+
 
 function updateCartCount() {
 const cart = getCart();
@@ -423,7 +437,7 @@ const detailButton = document.querySelector("#product-add");
 
 if (detailButton) {
 
-const id = new URLSearchParams(window.location.search).get("id");
+const id = localStorage.getItem("selectedProductId");
 
 const colorSelect = document.querySelector("#product-color");
 const sizeSelect = document.querySelector("#product-size");
@@ -527,7 +541,9 @@ updateProductControls();
 
 function showProductDetails() {
 
-const id = new URLSearchParams(window.location.search).get("id");
+if (!document.querySelector("#product-name")) return;
+
+const id = localStorage.getItem("selectedProductId");
 const product = productsData[id];
 
 if (!product) return;
@@ -605,7 +621,7 @@ if (productAddButton) {
 
 productAddButton.addEventListener("click", function () {
 
-const id = new URLSearchParams(window.location.search).get("id");
+const id = localStorage.getItem("selectedProductId");
 const productInfo = productsData[id];
 
 if (!productInfo) return;
@@ -648,16 +664,6 @@ updateProductControls();
 
 });
 
-}
-
-
-
-function getOrders() {
-return JSON.parse(localStorage.getItem("orders")) || [];
-}
-
-function saveOrders(orders) {
-localStorage.setItem("orders", JSON.stringify(orders));
 }
 
 
@@ -912,3 +918,16 @@ filterProducts();
 
 
 addToCart
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    const menuToggle = document.getElementById("menu-toggle");
+    const mainNav = document.getElementById("main-nav");
+
+    if (!menuToggle || !mainNav) return;
+
+    menuToggle.addEventListener("click", function () {
+        mainNav.classList.toggle("active");
+    });
+});
